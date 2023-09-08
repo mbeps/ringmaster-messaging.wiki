@@ -12,6 +12,7 @@ This setup guide will walk you through the process of deploying your own instanc
 The following are necessary to successfully run the project:
 * **Node.js**: v18.0.0 or higher
 * **Yarn**: v1.22.0 or higher
+* **Docker**: v23 or higher
 
 # **Local Project Environment**
 
@@ -43,11 +44,45 @@ You will need to set up your environment variables to run the application. Here'
 
 ### Step 3.1: **Set up MongoDB database**
 
-To get the `DATABASE_URL`:
+#### Option 1: **Using Docker for Local Development** (Recommended)
+
+Run the following command from the root of the project to start your MongoDB container:
+
+```sh
+docker-compose --env-file .env -f docker/docker-compose.yml up db
+```
+
+This command will start a MongoDB container with the settings defined in your `.env` file. 
+By default the database string will be: 
+
+```
+mongodb://mongo:password@localhost:27017/test?authSource=admin
+``` 
+
+By default, the container uses the following credentials:
+
+```
+MONGO_INITDB_ROOT_USERNAME=mongo
+MONGO_INITDB_ROOT_PASSWORD=password
+```
+
+If you wish to use different MongoDB credentials, modify your `.env` file as shown below:
+
+```sh
+# For Docker container for development
+MONGO_INITDB_ROOT_USERNAME=your_new_username
+MONGO_INITDB_ROOT_PASSWORD=your_new_password
+```
+
+2. Your local MongoDB instance will be accessible at `mongodb://mongo:password@localhost:27017/test?authSource=admin` or replace `mongo` and `password` with the username and password you've set in your `.env` file.
+
+#### Option 2: **Using MongoDB Atlas**
+
 1. Log in to your MongoDB Atlas account.
 2. Click on "Connect" for your cluster.
-3. Click on "Connect your application".
+3. Click on "Connect your application."
 4. Copy the connection string and replace `<password>` with your database user password.
+
 
 ### Step 3.2: **Set up session cookie encoding**
 
