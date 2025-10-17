@@ -10,7 +10,7 @@ This setup guide will walk you through the process of deploying your own instanc
 
 # **Requirements**
 The following are necessary to successfully run the project:
-* **Node.js**: v18.0.0 or higher
+* **Node.js**: v24 or higher
 * **Yarn**: v1.22.0 or higher
 * **Docker**: v23 or higher
 
